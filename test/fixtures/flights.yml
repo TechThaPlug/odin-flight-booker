@@ -1,0 +1,11 @@
+one:
+  departure_airport: one
+  arrival_airport: two
+  start_datetime: 2027-01-10 08:00:00
+  duration: 900
+
+two:
+  departure_airport: two
+  arrival_airport: one
+  start_datetime: 2027-01-11 14:30:00
+  duration: 890

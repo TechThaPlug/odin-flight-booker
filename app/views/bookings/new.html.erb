@@ -1,0 +1,47 @@
+<h1>Complete Your Booking</h1>
+
+<h2>Flight Details</h2>
+
+<p>
+  <strong>From:</strong>
+  <%= @flight.departure_airport.code %>
+</p>
+
+<p>
+  <strong>To:</strong>
+  <%= @flight.arrival_airport.code %>
+</p>
+
+<p>
+  <strong>Departure:</strong>
+  <%= @flight.start_datetime.strftime("%B %d, %Y at %I:%M %p") %>
+</p>
+
+<p>
+  <strong>Duration:</strong>
+  <%= @flight.duration %> minutes
+</p>
+
+<h2>Passenger Details</h2>
+
+<%= form_with model: @booking do |form| %>
+  <%= form.hidden_field :flight_id, value: @flight.id %>
+
+  <%= form.fields_for :passengers do |passenger_form| %>
+    <fieldset>
+      <legend>Passenger <%= passenger_form.index + 1 %></legend>
+
+      <div>
+        <%= passenger_form.label :name, "Full Name" %>
+        <%= passenger_form.text_field :name, required: true %>
+      </div>
+
+      <div>
+        <%= passenger_form.label :email, "Email Address" %>
+        <%= passenger_form.email_field :email, required: true %>
+      </div>
+    </fieldset>
+  <% end %>
+
+  <%= form.submit "Confirm Booking" %>
+<% end %>

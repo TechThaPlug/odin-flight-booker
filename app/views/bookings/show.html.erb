@@ -1,0 +1,36 @@
+<h1>Booking Confirmed!</h1>
+
+<p>Your flight booking was successful.</p>
+
+<h2>Flight Details</h2>
+
+<p>
+  <strong>From:</strong>
+  <%= @booking.flight.departure_airport.code %>
+</p>
+
+<p>
+  <strong>To:</strong>
+  <%= @booking.flight.arrival_airport.code %>
+</p>
+
+<p>
+  <strong>Departure:</strong>
+  <%= @booking.flight.start_datetime.strftime("%B %d, %Y at %I:%M %p") %>
+</p>
+
+<p>
+  <strong>Duration:</strong>
+  <%= @booking.flight.duration %> minutes
+</p>
+
+<h2>Passengers</h2>
+
+<% @booking.passengers.each do |passenger| %>
+  <div>
+    <p><strong>Name:</strong> <%= passenger.name %></p>
+    <p><strong>Email:</strong> <%= passenger.email %></p>
+  </div>
+<% end %>
+
+<%= link_to "Search More Flights", root_path %>
