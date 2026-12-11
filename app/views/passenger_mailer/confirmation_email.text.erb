@@ -1,0 +1,16 @@
+
+Flight Booking Confirmation
+
+Hello <%= @passenger.name %>,
+
+Your flight booking has been confirmed.
+
+FLIGHT DETAILS
+
+From: <%= @booking.flight.departure_airport.code %>
+To: <%= @booking.flight.arrival_airport.code %>
+
+Departure: <%= @booking.flight.start_datetime.strftime("%B %d, %Y at %I:%M %p") %>
+Duration: <%= @booking.flight.duration %> minutes
+
+Thank you for booking with us!

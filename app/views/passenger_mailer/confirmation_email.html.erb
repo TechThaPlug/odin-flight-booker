@@ -1,0 +1,30 @@
+
+<h1>Flight Booking Confirmation</h1>
+
+<p>Hello <%= @passenger.name %>,</p>
+
+<p>Your flight booking has been confirmed. Here are your flight details:</p>
+
+<h2>Flight Details</h2>
+
+<p>
+  <strong>From:</strong>
+  <%= @booking.flight.departure_airport.code %>
+</p>
+
+<p>
+  <strong>To:</strong>
+  <%= @booking.flight.arrival_airport.code %>
+</p>
+
+<p>
+  <strong>Departure:</strong>
+  <%= @booking.flight.start_datetime.strftime("%B %d, %Y at %I:%M %p") %>
+</p>
+
+<p>
+  <strong>Duration:</strong>
+  <%= @booking.flight.duration %> minutes
+</p>
+
+<p>Thank you for booking with us!</p>

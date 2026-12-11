@@ -2,6 +2,10 @@ require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
+  config.action_mailer.delivery_method = :letter_opener
+    LetterOpener.configure do |config|
+    config.file_uri_scheme = "file://wsl.localhost/Ubuntu"
+  end
 
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true

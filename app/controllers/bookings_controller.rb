@@ -23,7 +23,11 @@ class BookingsController < ApplicationController
       @flight = @booking.flight
       @num_passengers = @booking.passengers.size
       render :new, status: :unprocessable_entity
-    elsif @booking.save
+       elsif @booking.save
+      @booking.passengers.each do |passenger|
+        PassengerMailer.confirmation_email(passenger).deliver_now
+      end
+
       redirect_to booking_path(@booking),
                   notice: "Your booking was successful!"
     else
